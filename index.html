@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board Game Play Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Home screen: start a new session and view recent sessions -->
+  <div id="home-screen">
+    <h1>Board Game Play Tracker</h1>
+    <div class="input-group">
+      <label for="game-name-input">Game name:</label>
+      <input
+        id="game-name-input"
+        type="text"
+        placeholder="e.g. Catan"
+      />
+    </div>
+    <div class="input-group">
+      <label for="players-input">Players (comma‑separated):</label>
+      <input
+        id="players-input"
+        type="text"
+        placeholder="🦊 Alex, 🐻 Jamie"
+      />
+    </div>
+    <button id="start-session-btn">Start Session</button>
+    <h2>Recent Sessions</h2>
+    <ul id="recent-sessions-list"></ul>
+    <button id="show-stats-btn">View Stats</button>
+  </div>
+
+  <!-- Session screen: log wins/losses/draws for the current session -->
+  <div id="session-screen" style="display: none">
+    <h1 id="session-title"></h1>
+    <ul id="session-player-list"></ul>
+    <button id="end-session-btn">End Session</button>
+    <button id="back-to-home-btn">Back to Home</button>
+  </div>
+
+  <!-- Stats screen: show cumulative statistics across all sessions -->
+  <div id="stats-screen" style="display: none">
+    <h1>Statistics</h1>
+    <section>
+      <h2>All‑time results</h2>
+      <table id="global-stats-table">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Wins</th>
+            <th>Losses</th>
+            <th>Draws</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Results by game</h2>
+      <div id="game-stats-container"></div>
+    </section>
+    <button id="back-from-stats-btn">Back to Home</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
